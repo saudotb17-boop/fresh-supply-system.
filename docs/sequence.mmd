@@ -1,0 +1,12 @@
+sequenceDiagram
+ actor Staff
+ participant API as FreshSupply API
+ participant DB as Database
+ Staff->>API: Create shipment
+ API->>DB: Validate and save shipment
+ DB-->>API: Shipment record
+ API-->>Staff: Shipment created
+ Staff->>API: Record temperature
+ API->>DB: Save reading and check range
+ DB-->>API: Updated shipment
+ API-->>Staff: Status or temperature alert
