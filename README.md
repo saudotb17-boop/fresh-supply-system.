@@ -1,25 +1,49 @@
-# FreshSupply Core — مشروع هندسة البرمجيات
+# FreshSupply Core
 
-**إعداد الطالب:** سعود حمود صالح العتيبي  
-**الرقم الأكاديمي:** 445231529  
-**رقم الشعبة:** 66373
+نظام لإدارة المخزون والشحنات ومراقبة سلسلة التبريد، مبني باستخدام Python وFastAPI.
 
-نظام Backend لإدارة مستودعات المنتجات الطازجة باستخدام Python وFastAPI وSQLAlchemy وSQLite. يدعم تسجيل المنتجات، فحص حرارة التخزين، إدارة الشحنات وتتبعها، وإدارة المستخدمين حسب الأدوار.
+**إعداد الطالب: سعود حمود صالح العتيبي**
 
-## المتطلبات
-- Python 3.10 أو أحدث
-- الحزم في `requirements.txt`
+## Features
+- Product inventory with unique SKU and stock adjustment.
+- Shipment creation and tracking status.
+- Cold-chain temperature recording with out-of-range alerts.
+- User registration and password verification.
+- Interactive API documentation.
 
-## التشغيل
+## Project structure
+```
+core/       # Database and configuration
+models/     # SQLAlchemy models
+routers/    # API endpoints
+schemas/    # Request and response validation
+services/   # Business logic
+tests/      # Automated tests
+docs/       # SRS and diagrams
+main.py
+requirements.txt
+```
+
+## Run locally
 ```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+uvicorn main:app --reload
 ```
-افتح `http://127.0.0.1:8000/docs` لتجربة الواجهات من Swagger UI.
+Open http://127.0.0.1:8000/docs for Swagger UI.
 
-## الاختبارات
-```bash
-python -m pytest -q
-```
+## Main endpoints
+- GET/POST /inventory/
+- POST /inventory/{product_id}/adjust?amount=5
+- GET/POST /shipments/
+- POST /shipments/{shipment_id}/temperature
+- PATCH /shipments/{shipment_id}/status?status=in_transit
+- POST /auth/register and POST /auth/login
 
-راجع مجلد `docs/` لوثيقة المتطلبات والتصميم والمخططات.
+## Configuration
+Set DATABASE_URL to use another SQLAlchemy database URL. Set APP_SECRET to a long random secret before deployment.
+
+## Author
+سعود حمود صالح العتيبي
